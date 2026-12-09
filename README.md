@@ -475,3 +475,12 @@ opérationnelle dans un environnement autorisé, en plus de l’accès au Termin
 
 La suite de validation couvre zéro, une et deux dates communes, la base 100,
 la cohérence des rendements avec la figure et le statut du hook LIVE.
+
+## Démonstration du groupe
+
+Prévoir 6 minutes et répartir les quatre parties entre les membres du groupe.
+
+1. Dépôt et contributions (1 min). Montrer les branches et les PR intégrées.
+2. Données et CLI (1 min 30). Présenter APPROVED_SAMPLE et interpréter les rendements.
+3. Dashboard (2 min). Comparer les courbes, changer le thème et masquer le benchmark.
+4. Validation (1 min 30). Montrer les tests et expliquer la limite du mode Bloomberg LIVE.
