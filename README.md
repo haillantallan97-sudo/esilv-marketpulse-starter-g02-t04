@@ -8,12 +8,12 @@
   />
 </p>
 
-[![Course: MESIFI472326](https://img.shields.io/badge/course-MESIFI472326-1f6feb.svg)](docs/06_TD_SEQUENCE_AND_LEARNING_PATH.md)
-[![ESILV A4](https://img.shields.io/badge/ESILV-A4-111827.svg)](docs/00_MARKETPULSE_FUNCTIONAL_CONTRACT.md)
+[![Course: MESIFI472326](https://img.shields.io/badge/course-MESIFI472326-1f6feb.svg)](#18-hour-learning-path)
+[![ESILV A4](https://img.shields.io/badge/ESILV-A4-111827.svg)](#core-analytical-contract)
 [![Python](https://img.shields.io/badge/Python-3.x-3776AB.svg)](https://www.python.org/)
-[![Labs](https://img.shields.io/badge/labs-12-2ea44f.svg)](docs/labs/README.md)
-[![TD](https://img.shields.io/badge/TD-18h-orange.svg)](docs/06_TD_SEQUENCE_AND_LEARNING_PATH.md)
-[![Status](https://img.shields.io/badge/status-baseline%20ready-success.svg)](docs/16_TEACHING_BASELINE_RELEASE.md)
+[![Labs](https://img.shields.io/badge/labs-12-2ea44f.svg)](https://github.com/plensy/esilv-marketpulse-starter/blob/main/labs/README.md)
+[![TD](https://img.shields.io/badge/TD-18h-orange.svg)](#18-hour-learning-path)
+[![Status](https://img.shields.io/badge/status-baseline%20ready-success.svg)](https://github.com/plensy/esilv-marketpulse-starter/blob/main/labs/TD12_INTEGRATION_AND_RELEASE.md)
 
 **MarketPulse** is the progressive teaching project for the **ESILV A4 - Python, Git, Linux** module.
 
@@ -124,8 +124,6 @@ The central business question is:
 
 > Is the selected instrument outperforming or underperforming its benchmark over the same period and frequency?
 
-See [the functional contract](docs/00_MARKETPULSE_FUNCTIONAL_CONTRACT.md).
-
 ## Application architecture
 
 The frozen 18-hour CORE Python structure is:
@@ -175,7 +173,7 @@ Dash presentation
 snapshot consumption
 ```
 
-The application result shared by terminal and Dash is defined in [the snapshot contract](docs/12_MARKETPULSE_APPLICATION_SNAPSHOT_CONTRACT.md).
+The application result shared by terminal and Dash is defined in [the snapshot contract](https://github.com/plensy/esilv-marketpulse-starter/blob/main/labs/12_MARKETPULSE_APPLICATION_SNAPSHOT_CONTRACT.md).
 
 The design principle is:
 
@@ -226,7 +224,7 @@ plotly
 
 The complete dependency model, including standard-library modules, transitive dependencies, Bloomberg environment rules and explicit CORE exclusions, is documented in:
 
-[MarketPulse libraries and dependencies](docs/13_MARKETPULSE_LIBRARIES_AND_DEPENDENCIES.md)
+[MarketPulse libraries and dependencies](https://github.com/plensy/esilv-marketpulse-starter/blob/main/labs/13_MARKETPULSE_LIBRARIES_AND_DEPENDENCIES.md)
 
 Do not add packages that are not actually required by the implementation.
 
@@ -252,11 +250,7 @@ APPROVED_SAMPLE
 LIVE Bloomberg evidence
 ```
 
-Instructor reference:
-
-```text
-docs/10_BLOOMBERG_INSTRUCTOR_REFERENCE.md
-```
+See the [team’s Bloomberg field mapping](docs/BLOOMBERG_FIELD_MAPPING.md).
 
 ## Student Git workflow
 
@@ -297,8 +291,8 @@ merge
 
 Start with:
 
-- [Student onboarding](docs/01_STUDENT_ONBOARDING.md)
-- [Git team workflow](docs/03_GITHUB_TEAM_WORKFLOW.md)
+- [Student onboarding](labs/TD01_BOOTSTRAP_LINUX.md)
+- [Git team workflow](https://github.com/plensy/esilv-marketpulse-starter/blob/main/labs/TD05_FORK_AND_PULL_REQUEST.md)
 - [Contributing guide](CONTRIBUTING.md)
 
 Canonical instructor repository:
@@ -355,9 +349,9 @@ Integration and Release
 45% of the TD grade
 ```
 
-The canonical evidence specification is:
+Evidence layout in this repository:
 
-[Checkpoint and evidence contract](docs/04_CHECKPOINTS_AND_EVIDENCE.md)
+[Checkpoint evidence folders](evidence/README.md)
 
 Screenshots complement Git history, execution and explanation. They do not replace them.
 
@@ -405,7 +399,7 @@ release validation only
 
 Target structure:
 
-[Target repository structure](docs/05_TARGET_REPOSITORY_STRUCTURE.md)
+[Target repository structure](https://github.com/plensy/esilv-marketpulse-starter/blob/main/labs/05_TARGET_REPOSITORY_STRUCTURE.md)
 
 
 
@@ -441,32 +435,6 @@ advanced CI/CD
 advanced quantitative finance
 ```
 
-Current active ADVANCED work is indexed from:
-
-```text
-docs/advanced/README.md
-```
-
-The lab-to-advanced availability map is maintained in:
-
-```text
-docs/labs/README.md
-```
-
-Instructor deep dives are indexed from:
-
-```text
-docs/instructor/deep-dives/README.md
-```
-
-Some advanced supports may exist with status:
-
-```text
-PENDING_EXTERNAL
-```
-
-Such supports are not activated as student exercises until their real delivery gate passes.
-
 This README intentionally does not display CI, security, release or license badges because those contracts are not present in the CORE repository.
 
 
@@ -489,7 +457,10 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python src/main.py
-python -m unittest discover -s tests -p test_checkpoint_c.py -v
+python -m unittest discover -s tests -p 'test_*.py'
+python -m tests.validate_analytics
+python -m tests.test_bloomberg_provider
+python -m tests.validate_yahoo_provider
 python src/dashboard.py
 ```
 
