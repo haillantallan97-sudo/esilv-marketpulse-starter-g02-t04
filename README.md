@@ -475,3 +475,32 @@ This README intentionally does not display CI, security, release or license badg
 **Course:** MESIFI472326 - Python, Git, Linux  
 **School:** ESILV - A4  
 **Use case:** MarketPulse - Multi-Source Financial Market Data Dashboard
+
+## TD11–TD12 · MarketPulse
+
+MarketPulse compare la performance d’AAPL à celle du S&P 500 après alignement
+des dates. Le CLI et Dash utilisent le même snapshot. Le dashboard affiche
+les rendements, leur différence en points et les deux courbes en base 100.
+
+Python 3.14 a été utilisé pour la validation dans Codespaces. Depuis la racine :
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python src/main.py
+python -m unittest discover -s tests -p test_checkpoint_c.py -v
+python src/dashboard.py
+```
+
+Ouvrez le port privé 8050 dans Codespaces, ou http://127.0.0.1:8050 en local.
+Le bouton de thème et la case Benchmark changent l’affichage du graphique.
+La carte de période indique les dates réellement communes.
+
+Le mode par défaut, APPROVED_SAMPLE, utilise le fichier pédagogique autorisé
+`data/sample/bloomberg_reference_sample.json`. Le hook LIVE lève
+`NotImplementedError`. Son activation demanderait une API Bloomberg
+opérationnelle dans un environnement autorisé, en plus de l’accès au Terminal.
+
+La suite de validation couvre zéro, une et deux dates communes, la base 100,
+la cohérence des rendements avec la figure et le statut du hook LIVE.
