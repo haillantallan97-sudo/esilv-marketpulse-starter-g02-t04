@@ -8,7 +8,7 @@ Validation le 10 décembre 2026 dans mon Codespace, sur un clone neuf de `main` 
 | --- | --- |
 | `01_final_market_data.png` | CLI `python src/main.py` en mode `APPROVED_SAMPLE` : AAPL +6.48 %, SP500 +2.15 %, performance relative +4.33 pts, 21 dates communes (2026-09-01 au 2026-09-30, Daily). |
 | `02_dash_dashboard.png` | Dashboard lancé avec `python src/dashboard.py` (port 8050 privé du Codespace) : en-tête, trois KPI, carte de période et graphique en base 100. |
-| `03_final_pull_request.png` | Ma PR de preuves Checkpoint C, relue et fusionnée par un membre de l'équipe. |
+| `03_final_pull_request.png` | Ma PR #15 (`docs/checkpoint-c-wijdanegarab`), approuvée par Allan Haillant avant la fusion, puis fusionnée dans `main` (commit `cf043e1`) le 10 décembre 2026. |
 | `04_reproducible_run.png` | Clone neuf, `venv`, `pip install -r requirements.txt`, 5 tests `unittest`, validations analytics et Bloomberg, puis exécution du CLI. |
 
 ## Interactions testées sur le dashboard
